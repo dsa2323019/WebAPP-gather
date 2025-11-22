@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ウェブサービス紹介まとめ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      background-color: #333;
+      padding: 20px;
+    }
+
+    .topimg {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .contents {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      
+    }
+
+    .accordion {
+      margin-top: 20px;
+    }
+
+    .accordion-block {
+      margin-bottom: 20px; 
+    }
+
+    .accordion button {
+      background-color: lightskyblue;
+      color: black;
+      cursor: pointer;
+      padding: 12px 18px;
+      width: 100%;
+      text-align: left;
+      border: none;
+      outline: none;
+      font-size: 18px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .arrow {
+      font-size: 18px;
+      margin: 0 0 0 auto;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion button:hover {
+      background-color: dodgerblue;
+    }
+
+    .panel {
+      padding: 10px 20px;
+      display: none;
+      background-color: #fef3e2;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    button .icon {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    vertical-align: middle;
+    }
+
+
+    .url {
+      display: inline-block;
+      margin: 6px;
+      padding: 8px 12px;
+      font-size: 16px;
+      background-color: #ffe0b2;
+      color: #333;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .url:hover {
+      background-color: #ffcc80;
+    }
+
+    @media screen and (max-width: 600px) {
+      .url {
+        font-size: 14px;
+        padding: 6px 10px;
+      }
+
+      .accordion button {
+        font-size: 16px;
+      }
+
+      .contents {
+        padding: 20px;
+      }
+    }
+
+    /* モーダル全体の背景 */
+    .modal {
+      display: none; /* 最初は非表示 */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* モーダルコンテンツ本体 */
+    .modal-content {
+      position: relative;
+      background-color: #fff;
+      padding: 0;
+      border-radius: 10px;
+      width: 80vw;           /* 幅：画面の80% */
+      max-width: 90vw;
+      height: 80vh; 
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* iframeのスタイル */
+    .modal-content iframe {
+      width: 100%;
+      height: 90%;
+      border: none;
+    }
+
+    /* 閉じるボタン */
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .close-btn:hover {
+      color: red;
+    }
+
+    .modal-actions {
+      display: flex; 
+      justify-content: space-between;
+      align-items: center; 
+      padding: 10px;
+      background-color: #f5f5f5;
+    }
+
+    .newtab-btn {
+      padding: 8px 14px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      white-space: nowrap; /* ボタンが折り返されないように */
+    }
+
+    .newtab-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .attention{
+      margin: 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <img class="topimg" src="https://lh3.googleusercontent.com/hr_crs_themes/ACP_IjGRFC7XEWyG4L-iWZwYGXZLi2v_SfIiNAt5K2h5rZ2AjCpYUbpVy9_yk2tYVcHw4_depRZLlVdFLuZKSaa0rcofut7dBTwUI-XGkt54qvRWDkOxAqZAy6Y=s1280" alt="no image">
+</header>
+
+<!-- モーダル本体 -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <iframe id="modal-iframe" src=""></iframe>
+
+    <div class="modal-actions">
+      <p class="attention">※一部のウェブサイトではプレビュー表示が許可されていない場合があります</p>
+      <a id="open-newtab" href="#" target="_blank" class="newtab-btn">▶ 別タブで開く</a>
+    </div>
+  </div>
+</div>
+
+<div class="contents">
+
+  <div class="accordion">
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://www.asia-u.ac.jp/albums/94/abm00002648.png" class="icon">
+            亜細亜大学系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.asia-u.ac.jp/">ホームページ</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://cx.asia-u.ac.jp/campusweb/top.do">亜大ポータル</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://asia-u.manaba.jp/ct/home">manaba</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://classroom.google.com/">classroom</a>
+        </div>
+    </div>
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://kotonohaworks.com/free-icons/wp-content/uploads/kkrn_icon_smartphone_9-768x768.png" class="icon">
+            SNS系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.instagram.com/">Instagram</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.tiktok.com/ja-JP/">TikTok</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://naiteikun-corp.com/">内定くんAI</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://reminekun.com/">リマインくん</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.hellotalk.com/ja">Hello talk</a>
+        </div>
+    </div>
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://kotonohaworks.com/free-icons/wp-content/uploads/kkrn_icon_tv_3-768x768.png" class="icon">
+            メディア系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://radiko.jp/">radiko</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.netflix.com/jp/">Netflix</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://note.com/">note</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://newspicks.com/">newspicks</a>
+        </div>
+    </div>
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://kotonohaworks.com/free-icons/wp-content/uploads/kkrn_icon_ongaku_18.png" class="icon">
+            音楽系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://learningmusic.ableton.com/ja/make-beats/make-beats.html">Ableton Learning Music</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.ufret.jp/">Uフレット</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://open.spotify.com/intl-ja/">Spotify</a>
+        </div>
+    </div>
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://kotonohaworks.com/free-icons/wp-content/uploads/kkrn_icon_game_1-768x768.png" class="icon">
+            ゲーム系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://onkure.dmm.com/">DMMクレーン</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://draw.kuku.lu/">Magical Draw</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://shogidb2.com/">将棋DB2</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.figma.com/ja-jp/">Figma</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://threejs.org/">Three.js</a>
+        </div>
+    </div>
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://kotonohaworks.com/free-icons/wp-content/uploads/kkrn_icon_cart_2-768x768.png" class="icon">
+            ショッピング系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://tabelog.com/">食べログ</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://sakura-checker.jp/">サクラチェッカー</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://shop.app/">ShopPay</a>
+        </div>
+    </div>
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://kotonohaworks.com/free-icons/wp-content/uploads/kkrn_icon_hikouki_1-768x768.png" class="icon">
+            トラベル系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://filmarks.com/">Filmarks</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.airbnb.jp/">Airbnb</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.agoda.com/ja-jp/">agoda</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://l-tike.com/">ローチケ</a>
+        </div>
+    </div>
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://kotonohaworks.com/free-icons/wp-content/uploads/kkrn_icon_dentaku_1-768x768.png" class="icon">
+            便利ツール系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://g.co/kgs/gZ7TH1c">Gemini</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.deepl.com/ja/translator">DeepL</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://mojinavi.com/tegaki">文字ナビ</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.webdentaku.com/">WEB電卓</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://time.is/ja/Japan">time.is</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://gigafile.nu/">Gigaファイル便</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.dropbox.com/ja/">DropBox</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://web.archive.org/">Wayback Machine</a>
+        </div>
+    </div>
+
+    <div class="accordion-block">
+        <button>
+            <img src="https://kotonohaworks.com/free-icons/wp-content/uploads/kkrn_icon_home_1-768x768.png" class="icon">
+            日常系
+            <span class="arrow">▼</span>
+        </button>
+        <div class="panel">
+        <a class="url"  onclick="showModal(event, this.href)" href="https://g.co/kgs/HyusKxq">Gmail</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.google.co.jp/maps/">Googleマップ</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://weather.yahoo.co.jp/weather/">Yahoo天気</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://transit.yahoo.co.jp/">Yahoo乗り換え</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.eki-net.com">えきねっと</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://chargespot.jp/">Chargespot</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="https://www.baitoru.com/">バイトル</a>
+        <a class="url"  onclick="showModal(event, this.href)" href="http://yumenavi.info/">夢ナビ</a>
+        </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+  const buttons = document.querySelectorAll('.accordion button');
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const panel = button.nextElementSibling;
+      const arrow = button.querySelector('.arrow');
+
+    if (panel.style.display === 'block') {
+      panel.style.display = 'none';
+      arrow.textContent = '▼';
+    } else {
+      panel.style.display = 'block';
+      arrow.textContent = '▲';
+    }
+    });
+  });
+
+  function showModal(event, url) {
+    event.preventDefault();
+    const iframe = document.getElementById("modal-iframe");
+    const linkBtn = document.getElementById("open-newtab");
+    iframe.src = url;
+    linkBtn.href = url; // ← 新しいタブで開くボタンに設定      
+    document.getElementById("modal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+    document.getElementById("modal-iframe").src = ""; // 表示停止
+  }
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+  document.getElementById("modal-iframe").src = "";
+  document.getElementById("open-newtab").href = "#";
+}
+
+
+  // 背景クリックで閉じる（オプション）
+  window.addEventListener("click", function(e) {
+    const modal = document.getElementById("modal");
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+</script>
+
+</body>
+</html>
